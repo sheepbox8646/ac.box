@@ -7,8 +7,8 @@ I'm a software engineer and also a product designer. In my spare time, I contrib
 I have two cats at home, one is a golden shaded cat and one is a calico. Both of them are super cute and very friendly.
 
 <div class="intro-gallery">
-  <img src="/cats/cat2.png" alt="Golden shaded cat" loading="lazy" decoding="async" />
-  <img src="/cats/cat1.png" alt="Calico cat" loading="lazy" decoding="async" />
+  <img src="/cats/cat2.jpg" alt="Golden shaded cat" loading="lazy" decoding="async" />
+  <img src="/cats/cat1.jpg" alt="Calico cat" loading="lazy" decoding="async" />
 </div>
 
 If you want to reach me, feel free to DM me via [Telegram](https://t.me/acboxawa) or [me@ac.box](mailto:me@ac.box)~ You can also follow me on [X/Twitter](https://x.com/AcboxLiu), where I post updates and share things.

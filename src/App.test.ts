@@ -177,7 +177,7 @@ describe('personal site', () => {
     expect(wrapper.get('.avatar').attributes('alt')).toBe('Acbox 的头像')
     expect(
       wrapper.findAll('.intro-gallery img').map((node) => node.attributes('src')),
-    ).toEqual(['/cats/cat2.png', '/cats/cat1.png'])
+    ).toEqual(['/cats/cat2.jpg', '/cats/cat1.jpg'])
     expect(document.documentElement.lang).toBe('zh-CN')
 
     await router.push('/projects')
