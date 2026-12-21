@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 import type { Project } from '../data/projects'
+import type { Locale } from '../i18n'
 import {
   getGitHubRepositoryMetadata,
   type GitHubRepositoryMetadata,
@@ -10,6 +12,13 @@ import {
 const props = defineProps<{
   project: Project
 }>()
+
+const { locale } = useI18n()
+const description = computed(
+  () =>
+    props.project.description[locale.value as Locale] ??
+    props.project.description.en,
+)
 
 const metadata = ref<GitHubRepositoryMetadata>()
 const metadataState = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
@@ -20,7 +29,8 @@ const githubUrl = computed(() =>
     ? `https://github.com/${props.project.githubRepo}`
     : undefined,
 )
-const projectUrl = computed(() => props.project.homepageUrl ?? githubUrl.value)
+const websiteUrl = computed(() => props.project.homepageUrl)
+const projectUrl = computed(() => websiteUrl.value ?? githubUrl.value)
 const isDeprecated = computed(
   () => props.project.deprecated === true || metadata.value?.archived === true,
 )
@@ -80,11 +90,24 @@ onBeforeUnmount(() => controller?.abort())
           </a>
           <span v-else>{{ project.name }}</span>
         </h3>
-        <p>{{ project.description }}</p>
+        <p>{{ description }}</p>
       </div>
     </div>
 
-    <footer v-if="githubUrl || isDeprecated" class="project-meta">
+    <footer
+      v-if="githubUrl || websiteUrl || isDeprecated"
+      class="project-meta"
+    >
+      <a
+        v-if="websiteUrl"
+        class="project-website"
+        :href="websiteUrl"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <span class="project-website-icon" aria-hidden="true"></span>
+        {{ $t('projects.website') }}
+      </a>
       <a
         v-if="githubUrl"
         class="project-github"
@@ -96,14 +119,16 @@ onBeforeUnmount(() => controller?.abort())
         GitHub
       </a>
       <span v-if="githubUrl" class="project-stars" aria-live="polite">
-        <span class="project-star-icon" aria-hidden="true">★</span>
-        Stars
+        <span class="project-star-icon" aria-hidden="true"></span>
+        {{ $t('projects.stars') }}
         <span v-if="metadataState === 'loading'">…</span>
-        <span v-else-if="metadataState === 'error'">unavailable</span>
+        <span v-else-if="metadataState === 'error'">{{
+          $t('projects.starsUnavailable')
+        }}</span>
         <span v-else-if="metadataState === 'ready'">{{ formattedStars }}</span>
       </span>
       <strong v-if="isDeprecated" class="project-deprecated">
-        Deprecated
+        {{ $t('projects.deprecated') }}
       </strong>
     </footer>
   </article>

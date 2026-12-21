@@ -1,21 +1,5 @@
-@font-face {
-  font-family: 'Maple Mono';
-  src: url('/fonts/maple-mono-regular.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Maple Mono';
-  src: url('/fonts/maple-mono-semibold.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
 :root {
-  font-family: 'Maple Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+  font-family: 'Maple Mono', 'Maple Mono CN', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
   color: #344655;
   background: #f4f8fc;
@@ -82,32 +66,32 @@ a {
 }
 
 .me-page {
-  display: grid;
-  min-height: 0;
-  place-items: center;
-  padding: 48px 24px;
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 68px 24px 96px;
 }
 
 .profile {
   display: flex;
-  width: min(620px, 100%);
-  margin-bottom: 10svh;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
+  gap: 28px;
+}
+
+.profile-body {
+  min-width: 0;
+  flex: 1;
 }
 
 .avatar {
   display: block;
   width: 132px;
   height: 132px;
-  border: 2px solid rgba(117, 157, 188, 0.24);
   border-radius: 50%;
   object-fit: cover;
 }
 
 .intro {
-  margin-top: 16px;
+  margin-top: 0;
 }
 
 .intro h1 {
@@ -120,7 +104,7 @@ a {
 }
 
 .intro p {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   color: #708494;
   font-size: clamp(0.84rem, 2.2vw, 0.95rem);
   line-height: 1.55;
@@ -129,12 +113,17 @@ a {
 .social-links {
   position: relative;
   display: flex;
-  width: min(420px, 100%);
-  margin-top: 16px;
-  padding-top: 12px;
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 8px;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 2px;
+}
+
+/* Line the first icon's glyph up with the text above (the hit area is wider). */
+.social-link:first-child {
+  margin-left: -7px;
 }
 
 .social-links::before {
@@ -145,6 +134,85 @@ a {
   height: 1px;
   background: rgba(117, 157, 188, 0.34);
   content: '';
+}
+
+/* Homepage intro: book-like reading typography for src/content/*.md. */
+.intro-text {
+  margin-top: 48px;
+  color: #344655;
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+
+.intro-text:empty {
+  display: none;
+}
+
+.intro-text > :first-child {
+  margin-top: 0;
+}
+
+.intro-text p,
+.intro-text ul,
+.intro-text ol,
+.intro-text blockquote {
+  margin: 0 0 1.15em;
+}
+
+.intro-text h2,
+.intro-text h3 {
+  margin: 2em 0 0.6em;
+  color: #243746;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.intro-text a {
+  color: #2e4c62;
+  text-decoration-color: rgba(46, 76, 98, 0.35);
+  text-underline-offset: 3px;
+}
+
+.intro-text a:hover {
+  text-decoration-color: currentColor;
+}
+
+.intro-text strong {
+  color: #243746;
+  font-weight: 600;
+}
+
+.intro-text ul,
+.intro-text ol {
+  padding-left: 1.4em;
+}
+
+.intro-text li + li {
+  margin-top: 0.3em;
+}
+
+.intro-text blockquote {
+  padding-left: 1em;
+  border-left: 2px solid rgba(117, 157, 188, 0.4);
+  color: #627787;
+}
+
+.intro-text .intro-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 1.35em;
+}
+
+.intro-text .intro-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(117, 157, 188, 0.24);
+  border-radius: 6px;
+  background: #edf3f7;
+  object-fit: cover;
 }
 
 .social-link {
@@ -343,20 +411,23 @@ a {
 }
 
 .project-card-copy h3 a,
-.project-github {
+.project-github,
+.project-website {
   color: #2e4c62;
   text-decoration-color: rgba(46, 76, 98, 0.35);
   text-underline-offset: 3px;
 }
 
 .project-card-copy h3 a:hover,
-.project-github:hover {
+.project-github:hover,
+.project-website:hover {
   color: #1e3b50;
   text-decoration-color: currentColor;
 }
 
 .project-card-copy h3 a:focus-visible,
-.project-github:focus-visible {
+.project-github:focus-visible,
+.project-website:focus-visible {
   outline: 2px solid #6c9bc0;
   outline-offset: 3px;
 }
@@ -370,8 +441,9 @@ a {
 
 .project-meta {
   display: flex;
+  flex-wrap: wrap;
   margin-top: 22px;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
   color: #718493;
   font-size: 0.74rem;
@@ -379,7 +451,8 @@ a {
 }
 
 .project-github,
-.project-stars {
+.project-stars,
+.project-website {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -394,10 +467,22 @@ a {
   -webkit-mask: url('/icons/github.svg') center / contain no-repeat;
 }
 
+.project-website-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  background: currentColor;
+  mask: url('/icons/globe.svg') center / contain no-repeat;
+  -webkit-mask: url('/icons/globe.svg') center / contain no-repeat;
+}
+
 .project-star-icon {
-  color: #d2a62c;
-  font-size: 0.92rem;
-  line-height: 1;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  background: #d2a62c;
+  mask: url('/icons/star.svg') center / contain no-repeat;
+  -webkit-mask: url('/icons/star.svg') center / contain no-repeat;
 }
 
 .project-deprecated {
@@ -431,11 +516,21 @@ a {
   }
 
   .me-page {
-    padding: 36px 20px;
+    padding: 52px 20px 72px;
   }
 
+  /* Mobile keeps the original stacked, centred profile. */
   .profile {
-    margin-bottom: 6svh;
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+
+  .profile-body {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
   }
 
   .avatar {
@@ -449,12 +544,19 @@ a {
 
   .intro p {
     max-width: 360px;
+    margin-top: 8px;
   }
 
   .social-links {
+    width: min(420px, 100%);
     margin-top: 14px;
     padding-top: 12px;
+    justify-content: center;
     gap: 0;
+  }
+
+  .social-link:first-child {
+    margin-left: 0;
   }
 
   .content-page {

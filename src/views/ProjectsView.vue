@@ -6,18 +6,18 @@ import { projectCategories } from '../data/projects'
 <template>
   <main class="content-page projects-page">
     <header class="page-heading">
-      <h1>Projects</h1>
-      <p>Things I am building or have worked on.</p>
+      <h1>{{ $t('projects.title') }}</h1>
+      <p>{{ $t('projects.description') }}</p>
     </header>
 
     <section
       v-for="category in projectCategories"
-      :key="category.title"
+      :key="category.id"
       class="project-category"
-      :aria-labelledby="`category-${category.title.replaceAll(' ', '-')}`"
+      :aria-labelledby="`category-${category.id}`"
     >
-      <h2 :id="`category-${category.title.replaceAll(' ', '-')}`">
-        {{ category.title }}
+      <h2 :id="`category-${category.id}`">
+        {{ $t(`projects.categories.${category.id}`) }}
       </h2>
       <div class="project-list">
         <ProjectCard

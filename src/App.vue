@@ -1,10 +1,10 @@
 <template>
   <div class="site-shell">
     <header class="site-header">
-      <nav class="site-nav" aria-label="主导航">
-        <RouterLink to="/">Me</RouterLink>
-        <RouterLink to="/projects">Projects</RouterLink>
-        <RouterLink to="/guestbook">留言板</RouterLink>
+      <nav class="site-nav" :aria-label="$t('nav.label')">
+        <RouterLink to="/">{{ $t('nav.me') }}</RouterLink>
+        <RouterLink to="/projects">{{ $t('nav.projects') }}</RouterLink>
+        <RouterLink to="/guestbook">{{ $t('nav.guestbook') }}</RouterLink>
       </nav>
     </header>
 

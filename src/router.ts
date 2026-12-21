@@ -5,6 +5,8 @@ import {
   type RouteRecordRaw,
 } from 'vue-router'
 
+import { i18n } from './i18n'
+
 import GuestbookView from './views/GuestbookView.vue'
 import MeView from './views/MeView.vue'
 import ProjectsView from './views/ProjectsView.vue'
@@ -14,19 +16,19 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'me',
     component: MeView,
-    meta: { title: 'Acbox' },
+    meta: { titleKey: 'titles.me' },
   },
   {
     path: '/projects',
     name: 'projects',
     component: ProjectsView,
-    meta: { title: 'Projects · Acbox' },
+    meta: { titleKey: 'titles.projects' },
   },
   {
     path: '/guestbook',
     name: 'guestbook',
     component: GuestbookView,
-    meta: { title: '留言板 · Acbox' },
+    meta: { titleKey: 'titles.guestbook' },
   },
   {
     path: '/:pathMatch(.*)*',
@@ -40,7 +42,8 @@ export function createAppRouter(
   const router = createRouter({ history, routes })
 
   router.afterEach((to) => {
-    document.title = (to.meta.title as string | undefined) ?? 'Acbox'
+    const titleKey = to.meta.titleKey as string | undefined
+    document.title = titleKey ? i18n.global.t(titleKey) : 'Acbox'
   })
 
   return router
